@@ -547,8 +547,17 @@ item is deleted: a new wording replaces the old one (Git keeps the
 history), so `cv.ts` never holds two versions of the same bullet.
 Certifications take `hidden` too: both are real but would weaken the CV,
 so both are hidden, the `/cv/` page drops its Certifications section and
-the PDF's heading reads "Awards"; un-hiding one brings both back. Hide
-through the data, never by deleting the component that renders it.
+the PDF's heading reads "Leadership & Awards" without them; un-hiding one
+brings both back. Hide through the data, never by deleting the component
+that renders it.
+
+Awards are one list (`honours` in `cv.ts`), newest first, under one heading
+(`honoursHeading`) on the page and in the PDF. Each entry is a bold title,
+its context and a one-line description that starts with a name. An entry
+from an event is titled by the work, its context saying what happened there
+("Winner at OutSystems Open Days"); an award with no work behind it is
+titled by the honour ("Top Performer Award", "OutSystems, company-wide"). A
+bold "Winner" was tried and said nothing.
 
 ### Social cards (`public/og/`)
 

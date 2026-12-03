@@ -14,7 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { cv } from '../../src/data/cv.ts';
+import { cv, honours, honoursHeading } from '../../src/data/cv.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const chrome = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -154,6 +154,7 @@ function render(key) {
   .hl span { font-size: 7.4pt; color: #54627a; }
 
   .skills .entry { margin: 0 0 3pt; }
+  .honour + .honour { margin-top: 3pt; }
   .skills .meta { color: #2c557f; font-weight: 600; font-size: 7.9pt; }
 
   .what { font-size: 10.2pt; font-weight: 600; color: #1c2330; letter-spacing: -0.1pt; }
@@ -254,9 +255,9 @@ ${stack(p.techPills)}`,
 </div>
 
 <div class="keep">
-<h2>${certifications.length ? 'Certifications &amp; Awards' : 'Awards'}</h2>
-${certifications.map((c) => entry(esc(c.code), `${esc(c.name)}, ${esc(c.issuer)}`)).join('\n')}
-${cv.awards.map((a) => entry(String(a.year), `<b>${esc(a.title)}</b>, ${esc(a.context)}${a.description ? `: ${esc(a.description)}` : ''}`)).join('\n')}
+<h2>${esc(`${certifications.length ? 'Certifications, ' : ''}${honoursHeading}`)}</h2>
+${certifications.map((c) => entry(esc(c.code), `${esc(c.name)}, ${esc(c.issuer)}`, 'honour')).join('\n')}
+${honours.map((a) => entry(String(a.year), `<b>${esc(a.title)}</b>, ${esc(a.context)}${a.description ? `: ${esc(a.description)}` : ''}`, 'honour')).join('\n')}
 </div>
 
 <div class="keep">

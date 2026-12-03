@@ -1,4 +1,4 @@
-import { cv } from '../data/cv';
+import { cv, honours, honoursHeading } from '../data/cv';
 import { Certifications } from './Certifications';
 import { Education } from './Education';
 import { Footer } from './Footer';
@@ -25,7 +25,7 @@ export function CvPage() {
         <Education data={cv.education} />
         <Languages items={cv.languages} />
         <Certifications items={cv.certifications} />
-        <LeadershipAwards items={cv.awards} />
+        <LeadershipAwards title={honoursHeading} items={honours} />
       </main>
 
       <Footer />

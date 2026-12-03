@@ -2,12 +2,13 @@ import type { Award } from '../types';
 import { Section } from './Section';
 
 interface LeadershipAwardsProps {
+  title: string;
   items: Award[];
 }
 
-export function LeadershipAwards({ items }: LeadershipAwardsProps) {
+export function LeadershipAwards({ title, items }: LeadershipAwardsProps) {
   return (
-    <Section id="awards" title="Leadership & Awards" icon="star">
+    <Section id="awards" title={title} icon="star">
       <ul className="awards">
         {items.map((award) => (
           <li key={`${award.title}-${award.year}`} className="awards__item">

@@ -224,11 +224,11 @@ export const cv: CvData = {
 
   awards: [
     {
-      title: 'Open Days Winner',
-      context: 'OutSystems Open Days',
+      title: 'ExplainAI',
+      context: 'Winner at OutSystems Open Days',
       year: 2025,
       description:
-        'ExplainAI, a team proof of concept of Mentor in ODC Studio: an agent that explains an app, opens the elements it talks about and suggests fixes for errors. Promoted to a company initiative.',
+        'Mentor’s proof of concept in ODC Studio, built as a team: an agent explaining an app and its errors. Became a company initiative.',
     },
     {
       title: 'Top Performer Award',
@@ -237,3 +237,7 @@ export const cv: CvData = {
     },
   ],
 };
+
+/** Awards newest first, for the /cv/ page and the PDF alike. */
+export const honours = [...cv.awards].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+export const honoursHeading = 'Leadership & Awards';
